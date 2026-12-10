@@ -1,0 +1,6 @@
+.env
+data/
+answer_key/
+__pycache__/
+.venv/
+*.csv
