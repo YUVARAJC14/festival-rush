@@ -1,0 +1,11 @@
+{
+  "p1_ring_customer_ids": [],
+  "p2_refund_customer_ids": [],
+  "p3_rider_id": 0,
+  "p4_store_id": 0,
+  "p4_drop_date": "2026-01-01",
+  "p5_window_start": "2026-01-01",
+  "p5_window_end": "2026-01-07",
+  "p6_promo_code": "",
+  "p6_never_returned_pct": 0
+}
