@@ -1,13 +1,10 @@
-WITH rates AS (
-    SELECT o.customer_id,
-           100.0 * COUNT(r.refund_id) / COUNT(*) AS rr
-    FROM orders o
-    LEFT JOIN refunds r ON r.order_id = o.order_id
-    WHERE o.status = 'delivered'
-    GROUP BY o.customer_id
-    HAVING COUNT(*) >= 10
+SELECT date_trunc('month', o.order_ts)::date AS month,
+       o.store_id,
+       COUNT(*) AS orders
+FROM orders o
+WHERE o.store_id IN (
+    SELECT store_id FROM stores
+    WHERE city_id = (SELECT city_id FROM stores WHERE store_id = 16)
 )
-SELECT COUNT(*) AS suspects,
-       array_agg(customer_id ORDER BY customer_id) AS ids
-FROM rates
-WHERE rr > 40;
+GROUP BY 1, 2
+ORDER BY 1, 2;
